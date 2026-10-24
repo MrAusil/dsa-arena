@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #E8EBE1;
+  --surface-primary: #FFFFFF;
+  --surface-secondary: #F6F8F3;
+  --surface-muted: #F0F3EC;
+  --text-primary: #25282B;
+  --text-secondary: #647084;
+  --text-muted: #8E9A86;
+  --border-subtle: #DFE4DA;
+  --border-strong: #CBD2C4;
+
+  --accent-cyan: #0799BD;
+  --accent-cyan-bg: #E4F3F7;
+
+  --accent-coral: #F26B5B;
+  --accent-coral-bg: #FCEBE8;
+
+  --accent-indigo: #495F9F;
+  --accent-indigo-bg: #E9ECF6;
+
+  --radius-card: 20px;
+  --radius-control: 10px;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-editorial {
+  font-family: 'Newsreader', 'Instrument Serif', Georgia, serif;
+}
+
+.font-code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Scrollbars in Minimal Palette */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #E8EBE1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD2C4;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #AAB3A2;
+}
+
+/* Card Elevation & Surfaces */
+.card-surface {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 3px rgba(37, 40, 43, 0.03), 0 4px 12px rgba(37, 40, 43, 0.02);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-surface:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 4px 16px rgba(37, 40, 43, 0.06);
+}
+
+/* Projector Mode Tuning */
+.projector-mode {
+  font-size: 1.15rem;
+}
+
+.projector-mode .card-surface {
+  border-width: 2px !important;
+  border-color: #8E9A86 !important;
+}
+
+.projector-mode pre,
+.projector-mode code {
+  font-size: 1.1rem !important;
+  line-height: 1.7 !important;
+}
+
+/* Reduced Motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
